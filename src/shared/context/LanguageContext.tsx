@@ -32,6 +32,10 @@ interface Translations {
         restoreFailed: string;
         showDock: string;
         switchSpeed: string;
+        hintKeys: string;
+        hintToggleKey: string;
+        hintKeysHint: string;
+        hintToggleKeyHint: string;
         fast: string;
         normal: string;
         slow: string;
@@ -195,6 +199,10 @@ const translations: Record<Language, Translations> = {
             restoreFailed: 'Restore failed',
             showDock: 'Site bar',
             switchSpeed: 'Space switch speed',
+            hintKeys: 'Hint keys',
+            hintToggleKey: 'Toggle key',
+            hintKeysHint: 'Printable ASCII only. One character maps to one site, in order.',
+            hintToggleKeyHint: 'One printable ASCII key that opens the hint overlay.',
             fast: 'Fast',
             normal: 'Normal',
             slow: 'Slow',
@@ -356,6 +364,10 @@ const translations: Record<Language, Translations> = {
             restoreFailed: '恢复失败',
             showDock: '网站框',
             switchSpeed: '切换空间速度',
+            hintKeys: '快捷按键',
+            hintToggleKey: '开关按键',
+            hintKeysHint: '只接受可打印 ASCII。一个字符对应一个网站，按顺序排列。',
+            hintToggleKeyHint: '一个可打印 ASCII 按键，用于开关角标。',
             fast: '快',
             normal: '中',
             slow: '慢',

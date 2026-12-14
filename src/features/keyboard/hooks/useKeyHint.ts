@@ -2,14 +2,10 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { DockItem } from '@/shared/types';
 import { KeyHintEntry } from '../types';
 
-const ITEM_KEYS = [
-    '1', '2', '3', '4', '5', '6', '7', '8', '9', '0',
-    'a', 'b', 'c', 'd', 'e', 'f', 'h', 'i', 'j', 'k', 'l', 'm',
-    'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z',
-];
-
 interface UseKeyHintOptions {
     items: DockItem[];
+    keys: string;
+    toggleKey: string;
     disabled: boolean;
     onOpenItem: (item: DockItem) => void;
     onFocusSearch: () => void;
@@ -22,12 +18,12 @@ interface KeyHintResult {
     closeHint: () => void;
 }
 
-export function useKeyHint({ items, disabled, onOpenItem, onFocusSearch, onSwitchSpace }: UseKeyHintOptions): KeyHintResult {
+export function useKeyHint({ items, keys, toggleKey, disabled, onOpenItem, onFocusSearch, onSwitchSpace }: UseKeyHintOptions): KeyHintResult {
     const [isHintOpen, setIsHintOpen] = useState(false);
 
     const entries = useMemo<KeyHintEntry[]>(
-        () => items.slice(0, ITEM_KEYS.length).map((item, index) => ({ key: ITEM_KEYS[index], item })),
-        [items]
+        () => items.slice(0, keys.length).map((item, index) => ({ key: keys[index], item })),
+        [items, keys]
     );
 
     const closeHint = useCallback(() => setIsHintOpen(false), []);
@@ -53,7 +49,7 @@ export function useKeyHint({ items, disabled, onOpenItem, onFocusSearch, onSwitc
                 return;
             }
 
-            if (key === 'g') {
+            if (key === toggleKey && toggleKey !== '') {
                 event.preventDefault();
                 setIsHintOpen((open) => !open);
                 return;
@@ -88,7 +84,7 @@ export function useKeyHint({ items, disabled, onOpenItem, onFocusSearch, onSwitc
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isHintOpen, entries, disabled, onOpenItem, onFocusSearch, onSwitchSpace]);
+    }, [isHintOpen, entries, disabled, toggleKey, onOpenItem, onFocusSearch, onSwitchSpace]);
 
     return { isHintOpen, entries, closeHint };
 }

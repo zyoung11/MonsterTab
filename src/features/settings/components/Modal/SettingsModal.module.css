@@ -593,3 +593,31 @@
     display: flex;
     gap: 8px;
 }
+
+.hintInput {
+    width: 130px;
+    height: 28px;
+    box-sizing: border-box;
+    flex-shrink: 0;
+    background: var(--color-bg-primary);
+    border: 2px solid var(--color-bg-primary);
+    border-radius: 8px;
+    padding: 0 8px;
+    font-family: var(--font-family);
+    font-size: var(--font-size-small);
+    font-weight: var(--font-weight-regular);
+    color: var(--color-text-secondary);
+    text-align: center;
+    outline: none;
+    transition: border-color var(--transition-fast), color var(--transition-fast);
+}
+
+.hintInput:focus {
+    border-color: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+}
+
+.hintInput::placeholder {
+    color: var(--color-text-secondary);
+    opacity: 0.5;
+}

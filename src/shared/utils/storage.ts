@@ -1,4 +1,5 @@
 import { DockItem, SearchEngine, SpacesState, createDefaultSpacesState, Sticker } from '@/shared/types';
+import { DEFAULT_HINT_KEYS, DEFAULT_HINT_TOGGLE_KEY, sanitizeHintKeys, sanitizeToggleKey } from '@/features/keyboard/utils/hintKeys';
 
 export const SPACES_STORAGE_KEY = 'MonsterTab_spaces';
 
@@ -42,6 +43,8 @@ interface AppConfig {
   spaceSwitchSpeed: 'fast' | 'normal' | 'slow';
   enabledSearchEngines: string[];
   customSearchEngines: SearchEngine[];
+  hintKeys: string;
+  hintToggleKey: string;
 }
 
 const DEFAULT_CONFIG: AppConfig = {
@@ -57,6 +60,8 @@ const DEFAULT_CONFIG: AppConfig = {
   spaceSwitchSpeed: 'fast',
   enabledSearchEngines: [],
   customSearchEngines: [],
+  hintKeys: DEFAULT_HINT_KEYS,
+  hintToggleKey: DEFAULT_HINT_TOGGLE_KEY,
 };
 
 // ============================================================================
@@ -243,6 +248,29 @@ export const storage = {
 
   saveSpaceSwitchSpeed(spaceSwitchSpeed: 'fast' | 'normal' | 'slow'): void {
     this.updateConfig({ spaceSwitchSpeed });
+  },
+
+  getHintKeys(): string {
+    const config = this.getConfig();
+    return sanitizeHintKeys(config.hintKeys, config.hintToggleKey);
+  },
+
+  saveHintKeys(hintKeys: string): string {
+    const toggleKey = this.getConfig().hintToggleKey;
+    const next = sanitizeHintKeys(hintKeys, toggleKey);
+    this.updateConfig({ hintKeys: next });
+    return next;
+  },
+
+  getHintToggleKey(): string {
+    return this.getConfig().hintToggleKey;
+  },
+
+  saveHintToggleKey(hintToggleKey: string): { hintKeys: string; hintToggleKey: string } {
+    const nextToggleKey = sanitizeToggleKey(hintToggleKey);
+    const nextKeys = sanitizeHintKeys(this.getConfig().hintKeys, nextToggleKey);
+    this.updateConfig({ hintToggleKey: nextToggleKey, hintKeys: nextKeys });
+    return { hintKeys: nextKeys, hintToggleKey: nextToggleKey };
   },
 
   getEnabledSearchEngines(): string[] {

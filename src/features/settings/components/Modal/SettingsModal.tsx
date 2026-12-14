@@ -16,6 +16,7 @@ import asteriskIcon from '@/assets/icons/asterisk.svg';
 import circleIcon from '@/assets/icons/texture background/circle-preview.svg';
 import crossIcon from '@/assets/icons/texture background/cross-preview.svg';
 import { WallpaperGallery } from '@/features/theme/components/WallpaperGallery/WallpaperGallery';
+import { DEFAULT_HINT_KEYS, DEFAULT_HINT_TOGGLE_KEY } from '@/features/keyboard/utils/hintKeys';
 import { useSpaces } from '@/features/spaces/context/SpacesContext';
 import { fetchAndProcessIcon } from '@/features/dock/utils/iconFetcher';
 import { FAVICON_PREFIX, getDomainFromRef } from '@/features/dock/utils/iconCache';
@@ -154,6 +155,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, a
         customSearchEngines,
         addCustomSearchEngine,
         removeCustomSearchEngine,
+        hintKeys,
+        setHintKeys,
+        hintToggleKey,
+        setHintToggleKey,
     } = useTheme();
 
     const { language, setLanguage, t } = useLanguage();
@@ -693,6 +698,32 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, a
                                     {t.settings.slow}
                                 </button>
                             </div>
+                        </div>
+
+                        <div className={styles.layoutRow}>
+                            <span className={styles.layoutLabel}>{t.settings.hintKeys}</span>
+                            <input
+                                className={styles.hintInput}
+                                value={hintKeys}
+                                placeholder={DEFAULT_HINT_KEYS}
+                                title={t.settings.hintKeysHint}
+                                spellCheck={false}
+                                autoComplete="off"
+                                onChange={(e) => setHintKeys(e.target.value)}
+                            />
+                        </div>
+
+                        <div className={styles.layoutRow}>
+                            <span className={styles.layoutLabel}>{t.settings.hintToggleKey}</span>
+                            <input
+                                className={styles.hintInput}
+                                value={hintToggleKey}
+                                placeholder={DEFAULT_HINT_TOGGLE_KEY}
+                                title={t.settings.hintToggleKeyHint}
+                                spellCheck={false}
+                                autoComplete="off"
+                                onChange={(e) => setHintToggleKey(e.target.value)}
+                            />
                         </div>
 
                         {/* 搜索建议 (可选权限) */}

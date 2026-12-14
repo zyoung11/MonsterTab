@@ -107,7 +107,7 @@ function App() {
   // 自动同步：每次新标签页打开时检测云端更新
   useAutoSync();
 
-  const { openInNewTab, enabledSearchEngines, customSearchEngines } = useThemeData();
+  const { openInNewTab, enabledSearchEngines, customSearchEngines, hintKeys, hintToggleKey } = useThemeData();
 
   const enabledEngines = useMemo(() => filterEnabledEngines(enabledSearchEngines, customSearchEngines), [enabledSearchEngines, customSearchEngines]);
 
@@ -148,6 +148,8 @@ function App() {
 
   const { isHintOpen, entries } = useKeyHint({
     items: hintItems,
+    keys: hintKeys,
+    toggleKey: hintToggleKey,
     disabled: isAddEditModalOpen || isSearchEngineModalOpen || isSettingsModalOpen || isSyncModalOpen || isBatchImportOpen,
     onOpenItem: handleHintOpenItem,
     onFocusSearch: handleHintFocusSearch,

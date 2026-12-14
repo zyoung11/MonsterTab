@@ -44,6 +44,8 @@ interface ThemeDataContextType {
     spaceSwitchSpeed: SpaceSwitchSpeed;
     enabledSearchEngines: string[];
     customSearchEngines: SearchEngine[];
+    hintKeys: string;
+    hintToggleKey: string;
 }
 
 const ThemeDataContext = createContext<ThemeDataContextType | undefined>(undefined);
@@ -66,6 +68,8 @@ interface ThemeActionsContextType {
     setShowDock: (show: boolean) => void;
     setSpaceSwitchSpeed: (speed: SpaceSwitchSpeed) => void;
     setEnabledSearchEngines: (ids: string[]) => void;
+    setHintKeys: (keys: string) => void;
+    setHintToggleKey: (key: string) => void;
     addCustomSearchEngine: (engine: SearchEngine) => void;
     removeCustomSearchEngine: (id: string) => void;
 }
@@ -234,6 +238,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return storage.getCustomSearchEngines();
     });
 
+    const [hintKeys, setHintKeysState] = useState<string>(() => {
+        return storage.getHintKeys();
+    });
+
+    const [hintToggleKey, setHintToggleKeyState] = useState<string>(() => {
+        return storage.getHintToggleKey();
+    });
+
     // 计算主题：如果启用了 followSystem，则使用系统主题
     const theme = followSystem ? systemTheme : manualTheme;
     const isDefaultTheme = manualTheme === 'default' && !followSystem;
@@ -366,6 +378,17 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     const setEnabledSearchEngines = useCallback((ids: string[]) => {
         setEnabledSearchEnginesState(ids);
         storage.saveEnabledSearchEngines(ids);
+    }, []);
+
+    const setHintKeys = useCallback((keys: string) => {
+        const next = storage.saveHintKeys(keys);
+        setHintKeysState(next);
+    }, []);
+
+    const setHintToggleKey = useCallback((key: string) => {
+        const { hintKeys: nextKeys, hintToggleKey: nextToggleKey } = storage.saveHintToggleKey(key);
+        setHintKeysState(nextKeys);
+        setHintToggleKeyState(nextToggleKey);
     }, []);
 
     const addCustomSearchEngine = useCallback((engine: SearchEngine) => {
@@ -538,7 +561,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         spaceSwitchSpeed,
         enabledSearchEngines,
         customSearchEngines,
-    }), [theme, followSystem, wallpaper, wallpaperType, gradientId, solidId, texture, wallpaperId, backgroundValue, backgroundBaseValue, backgroundTextureValue, backgroundTextureTileSize, backgroundBlendMode, dockPosition, iconSize, openInNewTab, showDock, spaceSwitchSpeed, enabledSearchEngines, customSearchEngines]);
+        hintKeys,
+        hintToggleKey,
+    }), [theme, followSystem, wallpaper, wallpaperType, gradientId, solidId, texture, wallpaperId, backgroundValue, backgroundBaseValue, backgroundTextureValue, backgroundTextureTileSize, backgroundBlendMode, dockPosition, iconSize, openInNewTab, showDock, spaceSwitchSpeed, enabledSearchEngines, customSearchEngines, hintKeys, hintToggleKey]);
 
     const actionsValue: ThemeActionsContextType = useMemo(() => ({
         setTheme,
@@ -557,7 +582,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         setEnabledSearchEngines,
         addCustomSearchEngine,
         removeCustomSearchEngine,
-    }), [setTheme, setFollowSystem, setWallpaper, uploadWallpaper, setGradientId, setSolidId, setTexture, setWallpaperId, setDockPosition, setIconSize, setOpenInNewTab, setShowDock, setSpaceSwitchSpeed, setEnabledSearchEngines, addCustomSearchEngine, removeCustomSearchEngine]);
+        setHintKeys,
+        setHintToggleKey,
+    }), [setTheme, setFollowSystem, setWallpaper, uploadWallpaper, setGradientId, setSolidId, setTexture, setWallpaperId, setDockPosition, setIconSize, setOpenInNewTab, setShowDock, setSpaceSwitchSpeed, setEnabledSearchEngines, addCustomSearchEngine, removeCustomSearchEngine, setHintKeys, setHintToggleKey]);
 
     return (
         <ThemeDataContext.Provider value={dataValue}>
