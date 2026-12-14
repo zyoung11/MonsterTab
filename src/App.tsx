@@ -4,6 +4,7 @@ import { filterEnabledEngines } from './features/search/constants/searchEngines'
 import { useDockData, useDockUI, useDockDrag } from './features/dock/context/DockContext';
 import { useThemeData } from './features/theme/context/ThemeContext';
 import { useKeyHint } from './features/keyboard/hooks/useKeyHint';
+import { HINT_ACTION_KEY_CODES, HINT_ACTION_KEY_LABELS } from './features/keyboard/utils/hintKeys';
 import { KeyHintOverlay } from './features/keyboard/components/KeyHintOverlay';
 import { LoadBar } from './shared/components/LoadBar/LoadBar';
 import { Shockwave } from './shared/components/Shockwave/Shockwave';
@@ -107,7 +108,7 @@ function App() {
   // 自动同步：每次新标签页打开时检测云端更新
   useAutoSync();
 
-  const { openInNewTab, enabledSearchEngines, customSearchEngines, hintKeys, hintToggleKey } = useThemeData();
+  const { openInNewTab, enabledSearchEngines, customSearchEngines, hintKeys, hintToggleKey, hintFocusSearchKey, hintSwitchSpaceKey } = useThemeData();
 
   const enabledEngines = useMemo(() => filterEnabledEngines(enabledSearchEngines, customSearchEngines), [enabledSearchEngines, customSearchEngines]);
 
@@ -150,6 +151,8 @@ function App() {
     items: hintItems,
     keys: hintKeys,
     toggleKey: hintToggleKey,
+    focusSearchKeyCode: HINT_ACTION_KEY_CODES[hintFocusSearchKey],
+    switchSpaceKeyCode: HINT_ACTION_KEY_CODES[hintSwitchSpaceKey],
     disabled: isAddEditModalOpen || isSearchEngineModalOpen || isSettingsModalOpen || isSyncModalOpen || isBatchImportOpen,
     onOpenItem: handleHintOpenItem,
     onFocusSearch: handleHintFocusSearch,
@@ -457,6 +460,8 @@ function App() {
       <KeyHintOverlay
         isOpen={isHintOpen}
         entries={entries}
+        focusSearchKeyLabel={HINT_ACTION_KEY_LABELS[hintFocusSearchKey]}
+        switchSpaceKeyLabel={HINT_ACTION_KEY_LABELS[hintSwitchSpaceKey]}
       />
     </div>
   );

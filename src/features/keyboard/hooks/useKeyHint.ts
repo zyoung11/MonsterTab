@@ -6,6 +6,8 @@ interface UseKeyHintOptions {
     items: DockItem[];
     keys: string;
     toggleKey: string;
+    focusSearchKeyCode: string;
+    switchSpaceKeyCode: string;
     disabled: boolean;
     onOpenItem: (item: DockItem) => void;
     onFocusSearch: () => void;
@@ -18,7 +20,7 @@ interface KeyHintResult {
     closeHint: () => void;
 }
 
-export function useKeyHint({ items, keys, toggleKey, disabled, onOpenItem, onFocusSearch, onSwitchSpace }: UseKeyHintOptions): KeyHintResult {
+export function useKeyHint({ items, keys, toggleKey, focusSearchKeyCode, switchSpaceKeyCode, disabled, onOpenItem, onFocusSearch, onSwitchSpace }: UseKeyHintOptions): KeyHintResult {
     const [isHintOpen, setIsHintOpen] = useState(false);
 
     const entries = useMemo<KeyHintEntry[]>(
@@ -62,13 +64,13 @@ export function useKeyHint({ items, keys, toggleKey, disabled, onOpenItem, onFoc
                 setIsHintOpen(false);
                 return;
             }
-            if (key === ' ') {
+            if (focusSearchKeyCode !== '' && key === focusSearchKeyCode) {
                 event.preventDefault();
                 setIsHintOpen(false);
                 onFocusSearch();
                 return;
             }
-            if (key === 'Tab') {
+            if (switchSpaceKeyCode !== '' && key === switchSpaceKeyCode) {
                 event.preventDefault();
                 onSwitchSpace();
                 return;
@@ -84,7 +86,7 @@ export function useKeyHint({ items, keys, toggleKey, disabled, onOpenItem, onFoc
 
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [isHintOpen, entries, disabled, toggleKey, onOpenItem, onFocusSearch, onSwitchSpace]);
+    }, [isHintOpen, entries, disabled, toggleKey, focusSearchKeyCode, switchSpaceKeyCode, onOpenItem, onFocusSearch, onSwitchSpace]);
 
     return { isHintOpen, entries, closeHint };
 }

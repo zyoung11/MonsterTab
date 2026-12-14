@@ -19,21 +19,23 @@ interface HintTarget {
 interface KeyHintOverlayProps {
     isOpen: boolean;
     entries: KeyHintEntry[];
+    focusSearchKeyLabel: string;
+    switchSpaceKeyLabel: string;
 }
 
-export const KeyHintOverlay: React.FC<KeyHintOverlayProps> = ({ isOpen, entries }) => {
+export const KeyHintOverlay: React.FC<KeyHintOverlayProps> = ({ isOpen, entries, focusSearchKeyLabel, switchSpaceKeyLabel }) => {
     const overlayRef = useRef<HTMLDivElement>(null);
 
     const targets = useMemo<HintTarget[]>(() => {
         const list: HintTarget[] = [
-            { key: 'Space', selector: '[data-search-input]', hideWhenTargetHidden: false },
-            { key: 'Tab', selector: '[data-space-switch]', hideWhenTargetHidden: true },
+            { key: focusSearchKeyLabel, selector: '[data-search-input]', hideWhenTargetHidden: false },
+            { key: switchSpaceKeyLabel, selector: '[data-space-switch]', hideWhenTargetHidden: true },
         ];
         for (const entry of entries) {
             list.push({ key: entry.key, selector: `[data-item-id="${entry.item.id}"]`, hideWhenTargetHidden: false });
         }
         return list;
-    }, [entries]);
+    }, [entries, focusSearchKeyLabel, switchSpaceKeyLabel]);
 
     useLayoutEffect(() => {
         if (!isOpen) return;

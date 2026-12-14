@@ -1,4 +1,5 @@
 import React, { createContext, useContext, useEffect, useState, useCallback, useMemo } from 'react';
+import { HintActionKey } from '@/features/keyboard/utils/hintKeys';
 import { storage } from '@/shared/utils/storage';
 import { useSystemTheme } from '@/features/theme/hooks/useSystemTheme';
 import { useWallpaperStorage } from '@/features/theme/hooks/useWallpaperStorage';
@@ -46,6 +47,8 @@ interface ThemeDataContextType {
     customSearchEngines: SearchEngine[];
     hintKeys: string;
     hintToggleKey: string;
+    hintFocusSearchKey: HintActionKey;
+    hintSwitchSpaceKey: HintActionKey;
 }
 
 const ThemeDataContext = createContext<ThemeDataContextType | undefined>(undefined);
@@ -70,6 +73,8 @@ interface ThemeActionsContextType {
     setEnabledSearchEngines: (ids: string[]) => void;
     setHintKeys: (keys: string) => void;
     setHintToggleKey: (key: string) => void;
+    setHintFocusSearchKey: (key: string) => void;
+    setHintSwitchSpaceKey: (key: string) => void;
     addCustomSearchEngine: (engine: SearchEngine) => void;
     removeCustomSearchEngine: (id: string) => void;
 }
@@ -246,6 +251,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         return storage.getHintToggleKey();
     });
 
+    const [hintFocusSearchKey, setHintFocusSearchKeyState] = useState<HintActionKey>(() => {
+        return storage.getHintFocusSearchKey();
+    });
+
+    const [hintSwitchSpaceKey, setHintSwitchSpaceKeyState] = useState<HintActionKey>(() => {
+        return storage.getHintSwitchSpaceKey();
+    });
+
     // 计算主题：如果启用了 followSystem，则使用系统主题
     const theme = followSystem ? systemTheme : manualTheme;
     const isDefaultTheme = manualTheme === 'default' && !followSystem;
@@ -389,6 +402,14 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         const { hintKeys: nextKeys, hintToggleKey: nextToggleKey } = storage.saveHintToggleKey(key);
         setHintKeysState(nextKeys);
         setHintToggleKeyState(nextToggleKey);
+    }, []);
+
+    const setHintFocusSearchKey = useCallback((key: string) => {
+        setHintFocusSearchKeyState(storage.saveHintFocusSearchKey(key));
+    }, []);
+
+    const setHintSwitchSpaceKey = useCallback((key: string) => {
+        setHintSwitchSpaceKeyState(storage.saveHintSwitchSpaceKey(key));
     }, []);
 
     const addCustomSearchEngine = useCallback((engine: SearchEngine) => {
@@ -563,7 +584,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         customSearchEngines,
         hintKeys,
         hintToggleKey,
-    }), [theme, followSystem, wallpaper, wallpaperType, gradientId, solidId, texture, wallpaperId, backgroundValue, backgroundBaseValue, backgroundTextureValue, backgroundTextureTileSize, backgroundBlendMode, dockPosition, iconSize, openInNewTab, showDock, spaceSwitchSpeed, enabledSearchEngines, customSearchEngines, hintKeys, hintToggleKey]);
+        hintFocusSearchKey,
+        hintSwitchSpaceKey,
+    }), [theme, followSystem, wallpaper, wallpaperType, gradientId, solidId, texture, wallpaperId, backgroundValue, backgroundBaseValue, backgroundTextureValue, backgroundTextureTileSize, backgroundBlendMode, dockPosition, iconSize, openInNewTab, showDock, spaceSwitchSpeed, enabledSearchEngines, customSearchEngines, hintKeys, hintToggleKey, hintFocusSearchKey, hintSwitchSpaceKey]);
 
     const actionsValue: ThemeActionsContextType = useMemo(() => ({
         setTheme,
@@ -584,7 +607,9 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
         removeCustomSearchEngine,
         setHintKeys,
         setHintToggleKey,
-    }), [setTheme, setFollowSystem, setWallpaper, uploadWallpaper, setGradientId, setSolidId, setTexture, setWallpaperId, setDockPosition, setIconSize, setOpenInNewTab, setShowDock, setSpaceSwitchSpeed, setEnabledSearchEngines, addCustomSearchEngine, removeCustomSearchEngine, setHintKeys, setHintToggleKey]);
+        setHintFocusSearchKey,
+        setHintSwitchSpaceKey,
+    }), [setTheme, setFollowSystem, setWallpaper, uploadWallpaper, setGradientId, setSolidId, setTexture, setWallpaperId, setDockPosition, setIconSize, setOpenInNewTab, setShowDock, setSpaceSwitchSpeed, setEnabledSearchEngines, addCustomSearchEngine, removeCustomSearchEngine, setHintKeys, setHintToggleKey, setHintFocusSearchKey, setHintSwitchSpaceKey]);
 
     return (
         <ThemeDataContext.Provider value={dataValue}>

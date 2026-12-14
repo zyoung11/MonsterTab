@@ -395,6 +395,15 @@
     color: var(--color-text-primary);
 }
 
+.layoutToggleOption:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+}
+
+.layoutToggleOption:disabled:hover {
+    color: var(--color-text-secondary);
+}
+
 .fixButton {
     background: var(--color-bg-primary);
     border: 1px solid var(--color-border);

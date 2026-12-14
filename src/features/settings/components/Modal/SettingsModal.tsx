@@ -16,7 +16,7 @@ import asteriskIcon from '@/assets/icons/asterisk.svg';
 import circleIcon from '@/assets/icons/texture background/circle-preview.svg';
 import crossIcon from '@/assets/icons/texture background/cross-preview.svg';
 import { WallpaperGallery } from '@/features/theme/components/WallpaperGallery/WallpaperGallery';
-import { DEFAULT_HINT_KEYS, DEFAULT_HINT_TOGGLE_KEY } from '@/features/keyboard/utils/hintKeys';
+import { DEFAULT_HINT_KEYS, DEFAULT_HINT_TOGGLE_KEY, HINT_ACTION_KEYS, HINT_ACTION_KEY_LABELS } from '@/features/keyboard/utils/hintKeys';
 import { useSpaces } from '@/features/spaces/context/SpacesContext';
 import { fetchAndProcessIcon } from '@/features/dock/utils/iconFetcher';
 import { FAVICON_PREFIX, getDomainFromRef } from '@/features/dock/utils/iconCache';
@@ -159,6 +159,10 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, a
         setHintKeys,
         hintToggleKey,
         setHintToggleKey,
+        hintFocusSearchKey,
+        setHintFocusSearchKey,
+        hintSwitchSpaceKey,
+        setHintSwitchSpaceKey,
     } = useTheme();
 
     const { language, setLanguage, t } = useLanguage();
@@ -724,6 +728,54 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, a
                                 autoComplete="off"
                                 onChange={(e) => setHintToggleKey(e.target.value)}
                             />
+                        </div>
+
+                        <div className={styles.layoutRow}>
+                            <span className={styles.layoutLabel}>{t.settings.focusInputKey}</span>
+                            <div className={styles.layoutToggleGroup}>
+                                <div
+                                    className={styles.layoutHighlight}
+                                    style={{
+                                        width: '33.333%',
+                                        transform: `translateX(${HINT_ACTION_KEYS.indexOf(hintFocusSearchKey) * 100}%)`,
+                                    }}
+                                />
+                                {HINT_ACTION_KEYS.map((option) => (
+                                    <button
+                                        key={option}
+                                        className={styles.layoutToggleOption}
+                                        onClick={() => setHintFocusSearchKey(option)}
+                                        disabled={option === hintSwitchSpaceKey}
+                                        title={HINT_ACTION_KEY_LABELS[option]}
+                                    >
+                                        {HINT_ACTION_KEY_LABELS[option]}
+                                    </button>
+                                ))}
+                            </div>
+                        </div>
+
+                        <div className={styles.layoutRow}>
+                            <span className={styles.layoutLabel}>{t.settings.switchSpaceKey}</span>
+                            <div className={styles.layoutToggleGroup}>
+                                <div
+                                    className={styles.layoutHighlight}
+                                    style={{
+                                        width: '33.333%',
+                                        transform: `translateX(${HINT_ACTION_KEYS.indexOf(hintSwitchSpaceKey) * 100}%)`,
+                                    }}
+                                />
+                                {HINT_ACTION_KEYS.map((option) => (
+                                    <button
+                                        key={option}
+                                        className={styles.layoutToggleOption}
+                                        onClick={() => setHintSwitchSpaceKey(option)}
+                                        disabled={option === hintFocusSearchKey}
+                                        title={HINT_ACTION_KEY_LABELS[option]}
+                                    >
+                                        {HINT_ACTION_KEY_LABELS[option]}
+                                    </button>
+                                ))}
+                            </div>
                         </div>
 
                         {/* 搜索建议 (可选权限) */}

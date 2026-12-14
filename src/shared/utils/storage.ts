@@ -1,5 +1,5 @@
 import { DockItem, SearchEngine, SpacesState, createDefaultSpacesState, Sticker } from '@/shared/types';
-import { DEFAULT_HINT_KEYS, DEFAULT_HINT_TOGGLE_KEY, sanitizeHintKeys, sanitizeToggleKey } from '@/features/keyboard/utils/hintKeys';
+import { DEFAULT_HINT_KEYS, DEFAULT_HINT_SWITCH_SPACE_KEY, DEFAULT_HINT_FOCUS_SEARCH_KEY, DEFAULT_HINT_TOGGLE_KEY, sanitizeHintActionKey, sanitizeHintKeys, sanitizeToggleKey, HintActionKey } from '@/features/keyboard/utils/hintKeys';
 
 export const SPACES_STORAGE_KEY = 'MonsterTab_spaces';
 
@@ -45,6 +45,8 @@ interface AppConfig {
   customSearchEngines: SearchEngine[];
   hintKeys: string;
   hintToggleKey: string;
+  hintFocusSearchKey: HintActionKey;
+  hintSwitchSpaceKey: HintActionKey;
 }
 
 const DEFAULT_CONFIG: AppConfig = {
@@ -62,6 +64,8 @@ const DEFAULT_CONFIG: AppConfig = {
   customSearchEngines: [],
   hintKeys: DEFAULT_HINT_KEYS,
   hintToggleKey: DEFAULT_HINT_TOGGLE_KEY,
+  hintFocusSearchKey: DEFAULT_HINT_FOCUS_SEARCH_KEY,
+  hintSwitchSpaceKey: DEFAULT_HINT_SWITCH_SPACE_KEY,
 };
 
 // ============================================================================
@@ -271,6 +275,30 @@ export const storage = {
     const nextKeys = sanitizeHintKeys(this.getConfig().hintKeys, nextToggleKey);
     this.updateConfig({ hintToggleKey: nextToggleKey, hintKeys: nextKeys });
     return { hintKeys: nextKeys, hintToggleKey: nextToggleKey };
+  },
+
+  getHintFocusSearchKey(): HintActionKey {
+    return this.getConfig().hintFocusSearchKey;
+  },
+
+  saveHintFocusSearchKey(key: string): HintActionKey {
+    const config = this.getConfig();
+    const next = sanitizeHintActionKey(key, config.hintFocusSearchKey);
+    if (next === config.hintSwitchSpaceKey) return config.hintFocusSearchKey;
+    this.updateConfig({ hintFocusSearchKey: next });
+    return next;
+  },
+
+  getHintSwitchSpaceKey(): HintActionKey {
+    return this.getConfig().hintSwitchSpaceKey;
+  },
+
+  saveHintSwitchSpaceKey(key: string): HintActionKey {
+    const config = this.getConfig();
+    const next = sanitizeHintActionKey(key, config.hintSwitchSpaceKey);
+    if (next === config.hintFocusSearchKey) return config.hintSwitchSpaceKey;
+    this.updateConfig({ hintSwitchSpaceKey: next });
+    return next;
   },
 
   getEnabledSearchEngines(): string[] {

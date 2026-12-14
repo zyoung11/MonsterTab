@@ -36,6 +36,8 @@ interface Translations {
         hintToggleKey: string;
         hintKeysHint: string;
         hintToggleKeyHint: string;
+        focusInputKey: string;
+        switchSpaceKey: string;
         fast: string;
         normal: string;
         slow: string;
@@ -203,6 +205,8 @@ const translations: Record<Language, Translations> = {
             hintToggleKey: 'Toggle key',
             hintKeysHint: 'Printable ASCII only. One character maps to one site, in order.',
             hintToggleKeyHint: 'One printable ASCII key that opens the hint overlay.',
+            focusInputKey: 'Focus input',
+            switchSpaceKey: 'Switch space',
             fast: 'Fast',
             normal: 'Normal',
             slow: 'Slow',
@@ -368,6 +372,8 @@ const translations: Record<Language, Translations> = {
             hintToggleKey: '开关按键',
             hintKeysHint: '只接受可打印 ASCII。一个字符对应一个网站，按顺序排列。',
             hintToggleKeyHint: '一个可打印 ASCII 按键，用于开关角标。',
+            focusInputKey: '聚焦输入框',
+            switchSpaceKey: '切换空间',
             fast: '快',
             normal: '中',
             slow: '慢',
