@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from 'react';
 import { scaleFadeIn, scaleFadeOut } from '@/shared/utils/animations';
+import { useViewportClampedPosition } from '@/shared/utils/viewport';
 import styles from './PopoverPanel.module.css';
 
 interface PopoverPanelProps {
@@ -70,11 +71,17 @@ export const PopoverPanel: React.FC<PopoverPanelProps> = ({
         }
     }, [onClose]);
 
+    const { x: left, y: top } = useViewportClampedPosition(
+        modalRef,
+        `${anchorPosition.x},${anchorPosition.y}`,
+        () => ({ x: anchorPosition.x, y: anchorPosition.y }),
+    );
+
     if (!isVisible) return null;
 
     const modalStyle: React.CSSProperties = {
-        left: `${anchorPosition.x}px`,
-        top: `${anchorPosition.y}px`,
+        left: `${left}px`,
+        top: `${top}px`,
     };
 
     const innerStyle: React.CSSProperties = {

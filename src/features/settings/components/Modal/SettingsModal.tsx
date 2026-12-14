@@ -4,6 +4,7 @@ import { useSystemTheme } from '@/features/theme/hooks/useSystemTheme';
 import { useLanguage } from '@/shared/context/LanguageContext';
 import { GRADIENT_PRESETS } from '@/features/theme/constants/gradients';
 import { scaleFadeIn, scaleFadeOut } from '@/shared/utils/animations';
+import { useViewportClampedPosition } from '@/shared/utils/viewport';
 import styles from './SettingsModal.module.css';
 import { TEXTURE_PATTERNS } from '@/features/theme/constants/textures';
 import defaultIcon from '@/assets/icons/star3.svg';
@@ -342,11 +343,17 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({ isOpen, onClose, a
         }
     };
 
+    const { x: settingsLeft, y: settingsTop } = useViewportClampedPosition(
+        modalRef,
+        `${anchorPosition.x},${anchorPosition.y}`,
+        () => ({ x: anchorPosition.x, y: anchorPosition.y }),
+    );
+
     if (!isVisible) return null;
 
     const modalStyle: React.CSSProperties = {
-        left: `${anchorPosition.x}px`,
-        top: `${anchorPosition.y}px`,
+        left: `${settingsLeft}px`,
+        top: `${settingsTop}px`,
     };
 
     // 高亮索引：0 = 自动, 1 = 浅色, 2 = 深色

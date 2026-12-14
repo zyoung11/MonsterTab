@@ -2,6 +2,7 @@ import React, { useRef, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { DockItem as DockItemType } from '@/shared/types';
 import { scaleFadeIn, scaleFadeOut } from '@/shared/utils/animations';
+import { useViewportClampedPosition } from '@/shared/utils/viewport';
 import styles from './DockContextMenu.module.css';
 import writeIcon from '@/assets/icons/write.svg';
 import editIcon from '@/assets/icons/edit.svg';
@@ -80,31 +81,7 @@ export const DockContextMenu: React.FC<DockContextMenuProps> = ({
         return () => document.removeEventListener('contextmenu', handleContextMenu);
     }, []);
 
-    // 调整位置以保持在视口内
-    const menuWidth = 180;
-    const menuHeight = 160;
-    const padding = 10;
-
-    // 计算调整后的位置，确保菜单各边都保持在视口内
-    let adjustedX = x;
-    let adjustedY = y;
-
-    // 右边界
-    if (x + menuWidth + padding > window.innerWidth) {
-        adjustedX = window.innerWidth - menuWidth - padding;
-    }
-    // 左边界
-    if (adjustedX < padding) {
-        adjustedX = padding;
-    }
-    // 底边界  
-    if (y + menuHeight + padding > window.innerHeight) {
-        adjustedY = window.innerHeight - menuHeight - padding;
-    }
-    // 顶边界
-    if (adjustedY < padding) {
-        adjustedY = padding;
-    }
+    const { x: adjustedX, y: adjustedY } = useViewportClampedPosition(menuRef, `${x},${y}`, () => ({ x, y }));
 
     return createPortal(
         <div

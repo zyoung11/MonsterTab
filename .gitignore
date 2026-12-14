@@ -4,6 +4,7 @@ node_modules/
 .DS_Store
 # 构建产物
 dist/
+dist.zip
 dist.crx
 dist.pem
 # 原作者个人数据

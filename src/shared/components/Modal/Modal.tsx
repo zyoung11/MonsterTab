@@ -1,6 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState, useCallback } from 'react';
 import { createPortal } from 'react-dom';
 import { scaleFadeIn, scaleFadeOut } from '@/shared/utils/animations';
+import { useViewportClampedPosition } from '@/shared/utils/viewport';
 import styles from './Modal.module.css';
 
 interface ModalProps {
@@ -89,6 +90,18 @@ export const Modal: React.FC<ModalProps> = ({
     }
   }, [onClose]);
 
+  const { x: popoverLeft, y: popoverTop } = useViewportClampedPosition(
+    containerRef,
+    anchorRect ? `${anchorRect.left},${anchorRect.top},${anchorRect.width}` : 'none',
+    (size) => {
+      if (!anchorRect) return { x: 0, y: 0 };
+      return {
+        x: anchorRect.left + anchorRect.width / 2 - size.width / 2,
+        y: anchorRect.top - 24 - size.height,
+      };
+    },
+  );
+
   if (!isVisible) return null;
 
   // 弹出框模式
@@ -99,9 +112,8 @@ export const Modal: React.FC<ModalProps> = ({
           data-modal="true"
           style={{
             position: 'fixed',
-            left: `${Math.min(Math.max(Math.round(anchorRect.left + anchorRect.width / 2), 160), window.innerWidth - 160)}px`,
-            top: `${Math.round(anchorRect.top - 24)}px`,
-            transform: 'translate(-50%, -100%)',
+            left: `${Math.round(popoverLeft)}px`,
+            top: `${Math.round(popoverTop)}px`,
             zIndex: 2001, // 高于遮罩层
             pointerEvents: 'auto',
           }}

@@ -1,6 +1,7 @@
 import React, { useRef, useCallback, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { scaleFadeIn, scaleFadeOut } from '@/shared/utils/animations';
+import { useViewportClampedPosition } from '@/shared/utils/viewport';
 import { useLanguage } from '@/shared/context/LanguageContext';
 import styles from './ZenShelf.module.css';
 import plusIcon from '@/assets/icons/plus.svg';
@@ -112,31 +113,7 @@ export const ContextMenu: React.FC<ContextMenuProps> = ({
         return () => document.removeEventListener('contextmenu', handleContextMenu);
     }, []);
 
-    // Adjust position to stay within viewport
-    const menuWidth = 180;
-    const menuHeight = type === 'background' ? 230 : 200; // Approximate menu heights
-    const padding = 10;
-
-    // Calculate adjusted position, ensuring menu stays within viewport on all edges
-    let adjustedX = x;
-    let adjustedY = y;
-
-    // Right edge
-    if (x + menuWidth + padding > window.innerWidth) {
-        adjustedX = window.innerWidth - menuWidth - padding;
-    }
-    // Left edge
-    if (adjustedX < padding) {
-        adjustedX = padding;
-    }
-    // Bottom edge  
-    if (y + menuHeight + padding > window.innerHeight) {
-        adjustedY = window.innerHeight - menuHeight - padding;
-    }
-    // Top edge
-    if (adjustedY < padding) {
-        adjustedY = padding;
-    }
+    const { x: adjustedX, y: adjustedY } = useViewportClampedPosition(menuRef, `${x},${y}`, () => ({ x, y }));
 
     return createPortal(
         <>
